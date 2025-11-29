@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Handling Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+        button { margin: 5px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Error Handling Tests</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Missing Image Handling</h2>
+        <div id="test1-container"></div>
+        <button onclick="test1()">Run Test 1</button>
+        <div id="test1-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Missing Optional Fields</h2>
+        <div id="test2-container"></div>
+        <button onclick="test2()">Run Test 2</button>
+        <div id="test2-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Invalid Character Data</h2>
+        <div id="test3-container"></div>
+        <button onclick="test3()">Run Test 3</button>
+        <div id="test3-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: Rapid Popup Open/Close (Debouncing)</h2>
+        <div id="test4-container"></div>
+        <button onclick="test4()">Run Test 4</button>
+        <div id="test4-result"></div>
+    </div>
+
+    <script type="module">
+        import { CardRenderer } from './js/CardRenderer.js';
+        import { PopupManager } from './js/PopupManager.js';
+        import { validateCharacter } from './js/data.js';
+
+        // Create popup element for tests
+        const popup = document.createElement('div');
+        popup.id = 'character-popup';
+        popup.setAttribute('hidden', '');
+        popup.innerHTML = `
+            <div class="popup__overlay"></div>
+            <div class="popup__content">
+                <h2 id="popup-title"></h2>
+                <button class="popup__close">Close</button>
+                <img class="popup__image" src="" alt="" />
+                <span class="popup__house-value"></span>
+                <span class="popup__role-value"></span>
+                <p class="popup__description-text"></p>
+                <ul class="popup__traits-list"></ul>
+            </div>
+        `;
+        document.body.appendChild(popup);
+
+        window.test1 = function() {
+            const container = document.getElementById('test1-container');
+            container.innerHTML = '';
+            const result = document.getElementById('test1-result');
+            
+            try {
+                const renderer = new CardRenderer(container);
+                const character = {
+                    id: 'test',
+                    name: 'Test Character',
+                    house: 'Gryffindor',
+                    image: 'nonexistent-image.jpg' // This image doesn't exist
+                };
+                
+                const card = renderer.createCardElement(character);
+                container.appendChild(card);
+                
+                result.innerHTML = '<span class="success">✓ Test passed: Card created with missing image</span>';
+            } catch (error) {
+                result.innerHTML = '<span class="error">✗ Test failed: ' + error.message + '</span>';
+            }
+        };
+
+        window.test2 = function() {
+            const container = document.getElementById('test2-container');
+            container.innerHTML = '';
+            const result = document.getElementById('test2-result');
+            
+            try {
+                const renderer = new CardRenderer(container);
+                const character = {
+                    id: 'test2',
+                    name: 'Test Character 2',
+                    house: 'Slytherin',
+                    image: 'test.jpg'
+                    // Missing optional fields: role, description, traits
+                };
+                
+                const card = renderer.createCardElement(character);
+                container.appendChild(card);
+                
+                result.innerHTML = '<span class="success">✓ Test passed: Card created with missing optional fields</span>';
+            } catch (error) {
+                result.innerHTML = '<span class="error">✗ Test failed: ' + error.message + '</span>';
+            }
+        };
+
+        window.test3 = function() {
+            const container = document.getElementById('test3-container');
+            container.innerHTML = '';
+            const result = document.getElementById('test3-result');
+            
+            try {
+                const renderer = new CardRenderer(container);
+                const invalidCharacters = [
+                    { id: '', name: 'No ID', house: 'Gryffindor', image: 'test.jpg' },
+                    { id: 'test', name: '', house: 'Gryffindor', image: 'test.jpg' },
+                    { id: 'test', name: 'Test', house: '', image: 'test.jpg' }
+                ];
+                
+                renderer.renderCards(invalidCharacters);
+                
+                // Should render nothing since all are invalid
+                if (container.children.length === 0) {
+                    result.innerHTML = '<span class="success">✓ Test passed: Invalid characters were skipped</span>';
+                } else {
+                    result.innerHTML = '<span class="error">✗ Test failed: Invalid characters were rendered</span>';
+                }
+            } catch (error) {
+                result.innerHTML = '<span class="error">✗ Test failed: ' + error.message + '</span>';
+            }
+        };
+
+        window.test4 = function() {
+            const result = document.getElementById('test4-result');
+            
+            try {
+                const popupManager = new PopupManager();
+                const character = {
+                    id: 'test4',
+                    name: 'Test Character 4',
+                    house: 'Ravenclaw',
+                    image: 'test.jpg',
+                    role: 'Test Role',
+                    description: 'Test Description',
+                    traits: ['Trait 1', 'Trait 2']
+                };
+                
+                // Rapidly open and close popup multiple times
+                popupManager.open(character);
+                popupManager.close();
+                popupManager.open(character);
+                popupManager.close();
+                popupManager.open(character);
+                
+                result.innerHTML = '<span class="success">✓ Test passed: Rapid open/close handled without errors</span>';
+                
+                // Clean up
+                setTimeout(() => popupManager.close(), 500);
+            } catch (error) {
+                result.innerHTML = '<span class="error">✗ Test failed: ' + error.message + '</span>';
+            }
+        };
+    </script>
+</body>
+</html>

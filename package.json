@@ -1,0 +1,16 @@
+{
+  "name": "hp-character-cards",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive Harry Potter character cards webpage",
+  "scripts": {
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui"
+  },
+  "devDependencies": {
+    "vitest": "^1.0.0",
+    "fast-check": "^3.15.0",
+    "jsdom": "^23.0.0"
+  }
+}

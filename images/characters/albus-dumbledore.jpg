@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#740001"/>
+  <rect x="0" y="400" width="400" height="100" fill="#D3A625"/>
+  <text x="200" y="240" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#D3A625" text-anchor="middle">Albus Dumbledore</text>
+  <text x="200" y="270" font-family="Arial, sans-serif" font-size="18" fill="#D3A625" text-anchor="middle">Headmaster</text>
+  <text x="200" y="295" font-family="Arial, sans-serif" font-size="20" fill="#D3A625" text-anchor="middle">Gryffindor</text>
+  <circle cx="200" cy="140" r="55" fill="#D3A625" opacity="0.3"/>
+  <path d="M 150 110 Q 200 90 250 110" stroke="#D3A625" stroke-width="3" fill="none"/>
+  <circle cx="175" cy="135" r="6" fill="#D3A625"/>
+  <circle cx="225" cy="135" r="6" fill="#D3A625"/>
+  <path d="M 160 165 Q 200 180 240 165" stroke="#D3A625" stroke-width="3" fill="none"/>
+  <path d="M 180 175 Q 200 185 220 175" stroke="#D3A625" stroke-width="2" fill="none"/>
+</svg>

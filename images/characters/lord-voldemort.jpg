@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#1A472A"/>
+  <rect x="0" y="400" width="400" height="100" fill="#5D5D5D"/>
+  <text x="200" y="250" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#AAAAAA" text-anchor="middle">Lord Voldemort</text>
+  <text x="200" y="290" font-family="Arial, sans-serif" font-size="20" fill="#AAAAAA" text-anchor="middle">Slytherin</text>
+  <circle cx="200" cy="150" r="50" fill="#2A623D" opacity="0.3"/>
+  <path d="M 160 125 L 175 135 M 225 135 L 240 125" stroke="#AAAAAA" stroke-width="3"/>
+  <circle cx="180" cy="145" r="8" fill="#8B0000"/>
+  <circle cx="220" cy="145" r="8" fill="#8B0000"/>
+  <ellipse cx="200" cy="165" rx="3" ry="8" fill="#2A623D"/>
+  <path d="M 185 175 L 215 175" stroke="#AAAAAA" stroke-width="2"/>
+</svg>

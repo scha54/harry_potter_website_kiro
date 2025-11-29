@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#740001"/>
+  <rect x="0" y="400" width="400" height="100" fill="#D3A625"/>
+  <text x="200" y="250" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#D3A625" text-anchor="middle">Ron Weasley</text>
+  <text x="200" y="290" font-family="Arial, sans-serif" font-size="20" fill="#D3A625" text-anchor="middle">Gryffindor</text>
+  <circle cx="200" cy="150" r="50" fill="#FF6B35" opacity="0.4"/>
+  <path d="M 160 110 L 170 130 M 230 110 L 220 130" stroke="#FF6B35" stroke-width="3"/>
+  <circle cx="180" cy="145" r="8" fill="#D3A625"/>
+  <circle cx="220" cy="145" r="8" fill="#D3A625"/>
+  <path d="M 185 170 Q 200 178 215 170" stroke="#D3A625" stroke-width="2" fill="none"/>
+</svg>

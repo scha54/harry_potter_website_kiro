@@ -1,0 +1,139 @@
+/* Layout Styles - Responsive Grid for Character Cards */
+
+/* Base Layout Structure */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+}
+
+/* Site Header */
+.site-header {
+  background-color: var(--bg-secondary);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.site-header h1 {
+  font-size: var(--font-3xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.site-description {
+  font-size: var(--font-lg);
+  color: var(--text-secondary);
+}
+
+/* Main Content Container */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width-container);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+/* Character Cards Grid Container */
+.character-cards-container {
+  display: grid;
+  gap: var(--space-xl);
+  width: 100%;
+}
+
+/* Mobile Layout: 1 column (default, < 768px) */
+.character-cards-container {
+  grid-template-columns: 1fr;
+}
+
+/* Tablet Layout: 2 columns (768px - 1024px) */
+@media (min-width: 768px) {
+  .character-cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet Large Layout: 3 columns (900px - 1024px) */
+@media (min-width: 900px) {
+  .character-cards-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop Layout: 4 columns (> 1024px) */
+@media (min-width: 1024px) {
+  .character-cards-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Skip Link for Accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-black);
+  color: var(--color-white);
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  z-index: var(--z-tooltip);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+  left: var(--space-sm);
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* Screen Reader Only Content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Responsive Container Padding Adjustments */
+@media (max-width: 767px) {
+  .main-content {
+    padding: var(--space-lg) var(--space-md);
+  }
+  
+  .site-header {
+    padding: var(--space-lg) var(--space-md);
+  }
+  
+  .site-header h1 {
+    font-size: var(--font-2xl);
+  }
+  
+  .site-description {
+    font-size: var(--font-base);
+  }
+}
+
+/* Large Desktop: Increase max-width and spacing */
+@media (min-width: 1280px) {
+  .main-content {
+    padding: var(--space-2xl) var(--space-xl);
+  }
+  
+  .character-cards-container {
+    gap: var(--space-2xl);
+  }
+}
+
+/* Ensure smooth grid transitions */
+.character-cards-container {
+  transition: gap var(--transition-base);
+}

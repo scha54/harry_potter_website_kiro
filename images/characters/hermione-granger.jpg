@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#740001"/>
+  <rect x="0" y="400" width="400" height="100" fill="#D3A625"/>
+  <text x="200" y="250" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#D3A625" text-anchor="middle">Hermione Granger</text>
+  <text x="200" y="290" font-family="Arial, sans-serif" font-size="20" fill="#D3A625" text-anchor="middle">Gryffindor</text>
+  <circle cx="200" cy="150" r="50" fill="#D3A625" opacity="0.3"/>
+  <path d="M 160 130 Q 180 110 200 130 Q 220 110 240 130" stroke="#D3A625" stroke-width="3" fill="none"/>
+  <circle cx="180" cy="145" r="8" fill="#D3A625"/>
+  <circle cx="220" cy="145" r="8" fill="#D3A625"/>
+  <path d="M 185 165 Q 200 175 215 165" stroke="#D3A625" stroke-width="2" fill="none"/>
+</svg>

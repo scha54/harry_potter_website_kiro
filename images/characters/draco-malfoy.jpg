@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#1A472A"/>
+  <rect x="0" y="400" width="400" height="100" fill="#5D5D5D"/>
+  <text x="200" y="250" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#AAAAAA" text-anchor="middle">Draco Malfoy</text>
+  <text x="200" y="290" font-family="Arial, sans-serif" font-size="20" fill="#AAAAAA" text-anchor="middle">Slytherin</text>
+  <circle cx="200" cy="150" r="50" fill="#E8E8E8" opacity="0.3"/>
+  <path d="M 160 125 Q 180 115 200 125 Q 220 115 240 125" stroke="#E8E8E8" stroke-width="3" fill="none"/>
+  <circle cx="180" cy="145" r="8" fill="#AAAAAA"/>
+  <circle cx="220" cy="145" r="8" fill="#AAAAAA"/>
+  <path d="M 185 168 Q 200 173 215 168" stroke="#AAAAAA" stroke-width="2" fill="none"/>
+</svg>

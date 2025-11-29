@@ -1,0 +1,170 @@
+/* Animation Styles - Smooth Transitions and Animations */
+
+/* ============================================
+   POPUP ANIMATIONS
+   ============================================ */
+
+/* Popup Fade-In Animation */
+@keyframes popup-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Popup Content Slide-In Animation */
+@keyframes popup-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Popup Fade-Out Animation */
+@keyframes popup-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Popup Content Slide-Out Animation */
+@keyframes popup-slide-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+
+/* ============================================
+   POPUP OPEN STATE ANIMATIONS
+   ============================================ */
+
+/* Apply animations when popup opens */
+.popup--open {
+  animation: popup-fade-in 0.3s ease-out forwards;
+}
+
+.popup--open .popup__overlay {
+  animation: popup-fade-in 0.3s ease-out forwards;
+}
+
+.popup--open .popup__content {
+  animation: popup-slide-in 0.3s ease-out forwards;
+}
+
+/* ============================================
+   POPUP CLOSE STATE ANIMATIONS
+   ============================================ */
+
+/* Apply animations when popup closes */
+.popup--closing {
+  animation: popup-fade-out 0.25s ease-in forwards;
+}
+
+.popup--closing .popup__overlay {
+  animation: popup-fade-out 0.25s ease-in forwards;
+}
+
+.popup--closing .popup__content {
+  animation: popup-slide-out 0.25s ease-in forwards;
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+/* Use GPU acceleration for transforms and opacity */
+.popup__overlay,
+.popup__content {
+  will-change: transform, opacity;
+}
+
+/* Remove will-change after animation completes to free resources */
+.popup:not(.popup--open):not(.popup--closing) .popup__overlay,
+.popup:not(.popup--open):not(.popup--closing) .popup__content {
+  will-change: auto;
+}
+
+/* ============================================
+   ACCESSIBILITY - REDUCED MOTION SUPPORT
+   ============================================ */
+
+/* Disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  /* Remove all animations */
+  .popup--open,
+  .popup--open .popup__overlay,
+  .popup--open .popup__content,
+  .popup--closing,
+  .popup--closing .popup__overlay,
+  .popup--closing .popup__content {
+    animation: none;
+  }
+  
+  /* Instant transitions instead */
+  .popup--open {
+    opacity: 1;
+  }
+  
+  .popup--open .popup__overlay {
+    opacity: 1;
+  }
+  
+  .popup--open .popup__content {
+    opacity: 1;
+    transform: none;
+  }
+  
+  .popup--closing {
+    opacity: 0;
+  }
+  
+  .popup--closing .popup__overlay {
+    opacity: 0;
+  }
+  
+  .popup--closing .popup__content {
+    opacity: 0;
+    transform: none;
+  }
+  
+  /* Remove will-change for reduced motion */
+  .popup__overlay,
+  .popup__content {
+    will-change: auto;
+  }
+}
+
+/* ============================================
+   ADDITIONAL SMOOTH TRANSITIONS
+   ============================================ */
+
+/* Smooth transitions for interactive elements */
+.character-card,
+.popup__close {
+  transition: transform 0.2s ease-out, 
+              box-shadow 0.2s ease-out,
+              background-color 0.2s ease-out,
+              color 0.2s ease-out;
+}
+
+/* Disable transitions for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .character-card,
+  .popup__close {
+    transition: none;
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Harry Potter character cards showcasing main characters from the series">
+    <meta name="keywords" content="Harry Potter, characters, Hogwarts, wizarding world">
+    <meta name="author" content="HP Character Cards">
+    
+    <title>Harry Potter Character Cards</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Main Header -->
+    <header class="site-header">
+        <h1>Harry Potter Character Cards</h1>
+        <p class="site-description">Explore the magical world of Harry Potter characters</p>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+        <!-- Character Cards Container -->
+        <section class="character-cards-container" aria-label="Harry Potter Characters">
+            <!-- Character cards will be dynamically inserted here -->
+        </section>
+    </main>
+    
+    <!-- Popup Modal -->
+    <div class="popup" id="character-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" hidden>
+        <!-- Popup Overlay -->
+        <div class="popup__overlay" aria-hidden="true"></div>
+        
+        <!-- Popup Content -->
+        <div class="popup__content">
+            <header class="popup__header">
+                <h2 id="popup-title" class="popup__title"></h2>
+                <button class="popup__close" aria-label="Close popup" type="button">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </header>
+            
+            <div class="popup__body">
+                <img class="popup__image" src="" alt="" />
+                
+                <div class="popup__info">
+                    <div class="popup__house">
+                        <strong>House:</strong>
+                        <span class="popup__house-value"></span>
+                    </div>
+                    
+                    <div class="popup__role">
+                        <strong>Role:</strong>
+                        <span class="popup__role-value"></span>
+                    </div>
+                    
+                    <div class="popup__description">
+                        <strong>Description:</strong>
+                        <p class="popup__description-text"></p>
+                    </div>
+                    
+                    <div class="popup__traits">
+                        <strong>Notable Traits:</strong>
+                        <ul class="popup__traits-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ARIA Live Region for Screen Reader Announcements -->
+    <div class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    
+    <!-- JavaScript Files -->
+    <script type="module" src="js/data.js"></script>
+    <script type="module" src="js/CardRenderer.js"></script>
+    <script type="module" src="js/PopupManager.js"></script>
+    <script type="module" src="js/EventHandler.js"></script>
+    <script type="module" src="js/AccessibilityManager.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

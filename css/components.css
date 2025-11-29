@@ -1,0 +1,452 @@
+/* Component Styles - Character Cards and Popup */
+
+/* ============================================
+   CHARACTER CARD COMPONENT
+   ============================================ */
+
+.character-card {
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  min-height: var(--min-touch-target);
+  
+  /* Visual */
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  
+  /* Interaction */
+  cursor: pointer;
+  transition: transform var(--transition-base), 
+              box-shadow var(--transition-base);
+  
+  /* Accessibility */
+  outline: none;
+}
+
+/* Card Hover Effect - Visual Feedback */
+.character-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Card Focus Indicator - Keyboard Navigation */
+.character-card:focus {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* Card Active State */
+.character-card:active {
+  transform: translateY(-2px);
+}
+
+/* Card Image */
+.character-card__image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--color-gray-200);
+}
+
+/* Card Content Container */
+.character-card__content {
+  padding: var(--space-lg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Character Name */
+.character-card__name {
+  font-size: var(--font-xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Character House */
+.character-card__house {
+  font-size: var(--font-base);
+  font-weight: var(--font-medium);
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  align-self: flex-start;
+}
+
+/* ============================================
+   HOUSE-SPECIFIC CARD STYLES
+   ============================================ */
+
+/* Gryffindor Cards */
+.character-card--gryffindor .character-card__house {
+  background-color: var(--gryffindor-primary);
+  color: var(--text-light);
+}
+
+.character-card--gryffindor:hover {
+  border-top: 4px solid var(--gryffindor-secondary);
+}
+
+/* Slytherin Cards */
+.character-card--slytherin .character-card__house {
+  background-color: var(--slytherin-primary);
+  color: var(--text-light);
+}
+
+.character-card--slytherin:hover {
+  border-top: 4px solid var(--slytherin-secondary);
+}
+
+/* Ravenclaw Cards */
+.character-card--ravenclaw .character-card__house {
+  background-color: var(--ravenclaw-primary);
+  color: var(--text-light);
+}
+
+.character-card--ravenclaw:hover {
+  border-top: 4px solid var(--ravenclaw-secondary);
+}
+
+/* Hufflepuff Cards */
+.character-card--hufflepuff .character-card__house {
+  background-color: var(--hufflepuff-primary);
+  color: var(--color-black);
+}
+
+.character-card--hufflepuff:hover {
+  border-top: 4px solid var(--hufflepuff-secondary);
+}
+
+/* ============================================
+   RESPONSIVE CARD ADJUSTMENTS
+   ============================================ */
+
+/* Mobile: Smaller images and padding */
+@media (max-width: 767px) {
+  .character-card__image {
+    height: 250px;
+  }
+  
+  .character-card__content {
+    padding: var(--space-md);
+  }
+  
+  .character-card__name {
+    font-size: var(--font-lg);
+  }
+}
+
+/* Tablet and up: Larger images */
+@media (min-width: 768px) {
+  .character-card__image {
+    height: 280px;
+  }
+}
+
+/* Desktop: Optimal image size */
+@media (min-width: 1024px) {
+  .character-card__image {
+    height: 300px;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY ENHANCEMENTS
+   ============================================ */
+
+/* High Contrast Focus for Better Visibility */
+.character-card:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* Ensure Minimum Touch Target Size */
+.character-card {
+  min-height: var(--min-touch-target);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .character-card {
+    transition: none;
+  }
+  
+  .character-card:hover {
+    transform: none;
+  }
+  
+  .character-card:active {
+    transform: none;
+  }
+}
+
+/* ============================================
+   POPUP MODAL COMPONENT
+   ============================================ */
+
+/* Popup Container - Hidden by default */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.popup[hidden] {
+  display: none;
+}
+
+/* Popup Overlay - Semi-transparent background */
+.popup__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-overlay);
+  z-index: var(--z-overlay);
+  cursor: pointer;
+}
+
+/* Popup Content Container */
+.popup__content {
+  position: relative;
+  z-index: calc(var(--z-modal) + 1);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Popup Header */
+.popup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-gray-200);
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-secondary);
+  z-index: var(--z-sticky);
+}
+
+/* Popup Title */
+.popup__title {
+  font-size: var(--font-2xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin: 0;
+  flex: 1;
+  padding-right: var(--space-md);
+}
+
+/* Close Button */
+.popup__close {
+  background: none;
+  border: none;
+  font-size: var(--font-3xl);
+  line-height: 1;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: var(--space-xs);
+  min-width: var(--min-touch-target);
+  min-height: var(--min-touch-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast), 
+              color var(--transition-fast);
+}
+
+.popup__close:hover {
+  background-color: var(--color-gray-100);
+  color: var(--text-primary);
+}
+
+.popup__close:focus {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* Popup Body */
+.popup__body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Popup Image */
+.popup__image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background-color: var(--color-gray-200);
+}
+
+/* Popup Info Container */
+.popup__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Info Sections */
+.popup__house,
+.popup__role,
+.popup__description,
+.popup__traits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.popup__house strong,
+.popup__role strong,
+.popup__description strong,
+.popup__traits strong {
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  font-size: var(--font-lg);
+}
+
+.popup__house-value,
+.popup__role-value {
+  font-size: var(--font-base);
+  color: var(--text-secondary);
+}
+
+.popup__description-text {
+  font-size: var(--font-base);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Traits List */
+.popup__traits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.popup__traits-list li {
+  background-color: var(--color-gray-100);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  color: var(--text-primary);
+}
+
+/* ============================================
+   RESPONSIVE POPUP STYLES
+   ============================================ */
+
+/* Mobile: Full-screen popup */
+@media (max-width: 767px) {
+  .popup {
+    padding: 0;
+  }
+  
+  .popup__content {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .popup__header {
+    padding: var(--space-md);
+  }
+  
+  .popup__title {
+    font-size: var(--font-xl);
+  }
+  
+  .popup__body {
+    padding: var(--space-md);
+  }
+  
+  .popup__image {
+    max-height: 300px;
+  }
+}
+
+/* Tablet: Centered with padding */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .popup__content {
+    max-width: 600px;
+  }
+  
+  .popup__image {
+    max-height: 350px;
+  }
+}
+
+/* Desktop: Optimal centered layout */
+@media (min-width: 1024px) {
+  .popup__content {
+    max-width: 800px;
+  }
+  
+  .popup__image {
+    max-height: 400px;
+  }
+  
+  .popup__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+  
+  .popup__image {
+    grid-column: 1 / -1;
+  }
+  
+  .popup__info {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ============================================
+   POPUP ACCESSIBILITY
+   ============================================ */
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .popup__content {
+    transition: none;
+  }
+}
+
+/* High Contrast Focus */
+.popup__close:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
